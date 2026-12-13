@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor U as Pengguna
+    participant PM as Peminjaman
+    participant J as JadwalPeminjaman
+    participant A as Aset
+
+    U->>PM: new Peminjaman(id, peminjam, aset, mulai, selesai)
+    PM-->>U: peminjaman baru (status DIAJUKAN)
+    U->>J: ajukan(baru)
+    J->>PM: getAset(), getPeminjam(), getMulai(), getSelesai()
+    PM-->>J: data peminjaman
+    J->>J: bentrok(baru)
+
+    alt bentrok (skenario bentrok)
+        J-->>U: throw PeminjamanBentrokException
+    else tidak bentrok
+        J->>A: getJenis()
+        A-->>J: jenis aset
+        alt LAPTOP dan peminjam sudah memegang kuotaLaptop laptop aktif
+            J-->>U: throw KuotaHabisException
+        else bukan laptop atau kuota masih cukup (skenario sukses)
+            J->>J: tambah(baru)
+            J-->>U: selesai tanpa exception (status tetap DIAJUKAN)
+        end
+    end

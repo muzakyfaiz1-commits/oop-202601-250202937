@@ -1,0 +1,7 @@
+# Prinsip SOLID di Aset-Pinjam
+
+## 1. Open/Closed Principle (OCP)
+Interface `AturanDenda` dengan implementasi `DendaFlat` dan `DendaProgresif` membuat cara menghitung denda bisa ditambah tanpa mengubah kode yang sudah ada. Kalau nanti ada aturan denda baru, saya cukup membuat class baru yang mengimplementasikan `AturanDenda`. Hal yang sama berlaku untuk jenis aset: `Aset.hitungDenda(int)` bersifat abstract dan di-override oleh `Ruang`, `Laptop`, dan `AlatLab`, sehingga jenis aset baru (misalnya `Proyektor`) cukup menjadi subclass baru. Class lama terbuka untuk ditambah, tetapi tertutup dari perubahan, sehingga risiko merusak fitur yang sudah teruji kecil.
+
+## 2. Dependency Inversion Principle (DIP)
+`JdbcPeminjamanDAO` tidak bergantung pada class konkret `JdbcAsetDAO`, melainkan pada interface `AsetDAO` yang diterima lewat konstruktor. Koneksi database juga tidak dibuat di dalam class, tetapi diberikan sebagai `Supplier<Connection>`. Begitu pula `JadwalPeminjaman` menerima `kuotaLaptop` lewat konstruktor, bukan membaca `Varian` sendiri. Dengan cara ini, saat pengujian bagian yang berat (database asli) bisa diganti dengan versi sederhana, sehingga class tersebut mudah diuji dan implementasinya mudah diganti tanpa mengubah kodenya.
