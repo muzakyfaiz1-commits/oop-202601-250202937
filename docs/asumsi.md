@@ -46,3 +46,7 @@ Spesifikasi, nomor inventaris, dan laboratorium di-trim (spasi di awal dan akhir
 - Alasan: saya ingin memberi keringanan di minggu pertama tapi menekan keterlambatan lama
 - Dampak ke kode: DendaProgresif.hitung
 - Tes yang membuktikan: Minggu05AbstraksiTest.dendaProgresifMemenuhiSyaratMinimal
+
+## Minggu 7: bentrok di batas waktu
+Peminjaman yang selesai tepat saat peminjaman lain pada aset yang sama mulai dianggap tidak bentrok (misalnya 09:00-11:00 dan 11:00-13:00).
+Alasan: aset sudah kembali tepat saat peminjam berikutnya memakainya. Pengecekan memakai perbandingan ketat (`isBefore`), sehingga hanya rentang yang benar-benar tumpang tindih yang dianggap bentrok.

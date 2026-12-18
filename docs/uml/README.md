@@ -13,3 +13,4 @@ Nama berkas wajib diawali:
 
 Tes minggu 6 hanya memeriksa keberadaan berkas. Kualitas dinilai dengan rubrik di `docs/minggu-06.md`.
 Hapus berkas `README.md` ini bila mau; tes tidak membutuhkannya.
+s
