@@ -1,6 +1,5 @@
 # Catatan Minggu NN: Koleksi
 
-
 ## Yang saya kerjakan
 Saya mengisi empat method di `JadwalPeminjaman`: `bentrok`, `semuaUrutMulai`, `perAset`, dan `hapus`. `bentrok` memeriksa apakah peminjaman baru tumpang tindih waktunya dengan peminjaman lain pada aset yang sama. `semuaUrutMulai` mengembalikan semua peminjaman yang diurutkan menaik menurut waktu mulai dengan `Comparator`. `perAset` mengelompokkan peminjaman menurut kode aset ke dalam `Map`, dan `hapus` menghapus peminjaman berdasarkan id. Saya juga menulis tes sendiri di `BatasBentrokTest`. (ISI SENDIRI hasil tesnya, misalnya "Semua tes Minggu07JadwalTest dan BatasBentrokTest lulus.")
 
