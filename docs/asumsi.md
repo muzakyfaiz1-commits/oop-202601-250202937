@@ -50,3 +50,8 @@ Spesifikasi, nomor inventaris, dan laboratorium di-trim (spasi di awal dan akhir
 ## Minggu 7: bentrok di batas waktu
 Peminjaman yang selesai tepat saat peminjaman lain pada aset yang sama mulai dianggap tidak bentrok (misalnya 09:00-11:00 dan 11:00-13:00).
 Alasan: aset sudah kembali tepat saat peminjam berikutnya memakainya. Pengecekan memakai perbandingan ketat (`isBefore`), sehingga hanya rentang yang benar-benar tumpang tindih yang dianggap bentrok.
+
+## Minggu 9: status yang dihitung dalam kuota dan jadwal
+DIAJUKAN tidak dihitung dalam kuota laptop. Kuota hanya dihitung dari peminjaman berstatus DISETUJUI atau DIPINJAM (sesuai aturan pasti).
+Peminjaman berstatus DITOLAK atau DIBATALKAN tidak menempati jadwal, sehingga tidak membuat peminjaman lain pada aset yang sama bentrok.
+Alasan: pengajuan yang ditolak atau dibatalkan tidak jadi memakai aset, jadi slot waktunya seharusnya bisa dipakai lagi.
